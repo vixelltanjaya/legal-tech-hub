@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment Variables (Secrets)
+.env
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Captured Data (Don't upload user data to GitHub!)
+captured_data/
+secure_dropbox/
+
+# Logs
+npm-debug.log

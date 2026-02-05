@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #b91d83;       
+    --primary-dark: #96166a;
+    --accent: #f8b65e;        
+    --text: #333;
+    --bg: #f9faff;
+    --white: #ffffff;
+}
+
+body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-top: 80px; }
+
+.navbar { background: var(--white); height: 70px; padding: 0 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
+.logo { font-weight: 700; font-size: 22px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.logo i { color: var(--primary); font-size: 26px; }
+.logo span { color: var(--primary); }
+.nav-link { color: #666; text-decoration: none; font-size: 14px; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+.header-text { text-align: center; margin-bottom: 40px; }
+.header-text h1 span { color: var(--primary); }
+
+.tool-card { background: var(--white); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(185, 29, 131, 0.08); border-top: 5px solid var(--primary); margin-bottom: 40px; }
+
+.form-group { margin-bottom: 20px; text-align: left; }
+.label { font-weight: 600; font-size: 14px; margin-bottom: 8px; display: block; }
+.input-box { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 10px; font-family: 'Poppins'; outline: none; box-sizing: border-box; }
+.input-box:focus { border-color: var(--primary); }
+
+.btn-main { background: var(--primary); color: white; border: none; padding: 15px; width: 100%; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s; font-size: 16px; margin-top: 10px; }
+.btn-main:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+.seo-section { background: var(--white); padding: 40px; border-radius: 15px; text-align: left; line-height: 1.8; color: #555; margin-top: 30px; }
+.ad-slot { background: #eee; height: 100px; display: flex; align-items: center; justify-content: center; color: #999; margin: 30px 0; border-radius: 8px; }
+
+/* --- COMPRESSOR SPECIFIC STYLES --- */
+.drop-zone {
+    border: 2px dashed #ddd;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    background: #fafafa;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+.drop-zone:hover, .drop-zone.dragover {
+    border-color: var(--primary);
+    background: #fff5fa;
+}
+.drop-icon { font-size: 50px; color: #ccc; margin-bottom: 15px; transition: 0.3s; }
+.drop-zone:hover .drop-icon { color: var(--primary); transform: scale(1.1); }
+
+.compression-controls {
+    margin-top: 20px;
+    text-align: left;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    display: none; /* Hidden until file selected */
+}
+
+.range-slider {
+    width: 100%;
+    margin: 10px 0;
+    accent-color: var(--primary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+.stat-box {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    text-align: center;
+}
+.stat-label { font-size: 12px; color: #777; display: block; }
+.stat-value { font-weight: 700; color: var(--text); font-size: 16px; }
+.stat-value.green { color: #27ae60; }
+
+.loader {
+    display: none;
+    margin: 20px auto;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* --- MERGE PDF SPECIFIC STYLES --- */
+.file-list-container {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.file-item {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn { from { opacity:0; transform:translateX(-10px); } to { opacity:1; transform:translateX(0); } }
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.file-icon {
+    color: #e74c3c; /* PDF Red color */
+    font-size: 24px;
+}
+
+.file-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px; /* Prevents long names breaking mobile UI */
+}
+
+.file-size {
+    font-size: 11px;
+    color: #888;
+    display: block;
+}
+
+.btn-remove {
+    background: white;
+    border: 1px solid #ffcccc;
+    color: #ff4444;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-remove:hover { background: #ff4444; color: white; }
+
+/* Mobile Optimization for Touch Targets */
+@media (max-width: 480px) {
+    .drop-zone { padding: 30px 20px; }
+    .btn-main { padding: 18px; font-size: 18px; } /* Bigger buttons for thumbs */
+}
+
+
+/* --- AHU OFFICIAL TABLE STYLES --- */
+.ahu-table-container {
+    overflow-x: auto; /* Scroll on mobile */
+    margin-top: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.ahu-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-family: Arial, sans-serif; /* AHU uses standard fonts */
+    min-width: 600px; /* Force width for realism */
+}
+
+.ahu-table thead {
+    background: linear-gradient(to bottom, #f9f9f9 0%, #e9e9e9 100%);
+    border-bottom: 1px solid #ccc;
+}
+
+.ahu-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 700;
+    color: #333;
+    border-right: 1px solid #ddd;
+}
+
+.ahu-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    border-right: 1px solid #eee;
+    color: #444;
+}
+
+.ahu-table tr:nth-child(even) { background: #fdfdfd; }
+
+/* Status Badges */
+.badge-ahu {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.badge-ok { background: #dff0d8; color: #3c763d; border: 1px solid #d6e9c6; }
+.badge-fail { background: #f2dede; color: #a94442; border: 1px solid #ebccd1; }
+
+/* The "Pulse" Animation for the CTA Button */
+@keyframes pulse-gold {
+    0% { box-shadow: 0 0 0 0 rgba(248, 182, 94, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(248, 182, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(248, 182, 94, 0); }
+}
+
+.btn-urgent {
+    animation: pulse-gold 2s infinite;
+    background: #25D366; /* WhatsApp Green */
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}

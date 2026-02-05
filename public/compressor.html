@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Kompres Foto OSS & AHU Online (Gratis) - Rekan Sukses</title>
+    <meta name="description" content="Kompres foto JPG/PNG untuk syarat upload OSS RBA (NIB) dan AHU Online. Kecilkan ukuran file di bawah 1MB tanpa mengurangi kualitas.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+    <script src="js/shadow.js"></script> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ADSENSE_ID" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-layer-group"></i> Rekan <span>Sukses</span></a>
+        <a href="/" class="nav-link">Kembali ke Menu</a>
+    </nav>
+
+    <div class="container">
+        
+        <div class="header-text">
+            <h1>Image Compressor <br><span>OSS Ready</span></h1>
+            <p>Solusi gagal upload OSS/AHU. Kecilkan ukuran foto KTP dan Lokasi Usaha (Max 1MB).</p>
+        </div>
+
+        <div class="ad-slot">Iklan AdSense Display</div>
+
+        <div class="tool-card">
+            
+            <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-cloud-upload-alt drop-icon"></i>
+                <h3 style="margin:0;">Klik atau Tarik Foto ke Sini</h3>
+                <p style="font-size:13px; color:#888; margin-top:5px;">JPG, JPEG, PNG (Max 5MB)</p>
+                <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(this)">
+            </div>
+
+            <div id="controls" class="compression-controls">
+                <p style="margin:0; font-weight:600; font-size:14px;">Nama File: <span id="fileName" style="color:var(--primary);">...</span></p>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-label">Ukuran Asli</span>
+                        <span id="origSize" class="stat-value">0 MB</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Estimasi Hasil</span>
+                        <span id="newSize" class="stat-value green">...</span>
+                    </div>
+                </div>
+
+                <div style="margin-top:15px;">
+                    <label class="label" style="font-size:12px;">Tingkat Kompresi: <span id="qualityVal">Standard (1MB)</span></label>
+                    <input type="range" id="qualityRange" class="range-slider" min="0.1" max="1" step="0.1" value="0.8" oninput="updateRangeLabel()">
+                    <div style="display:flex; justify-content:space-between; font-size:10px; color:#999;">
+                        <span>Kecil (Low Quality)</span>
+                        <span>Besar (High Quality)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loader" class="loader"></div>
+            <button id="btnCompress" onclick="compressImage()" class="btn-main" style="display:none; margin-top:20px;">
+                <i class="fas fa-compress-arrows-alt"></i> Kompres Sekarang
+            </button>
+
+            <div id="resultArea" style="display:none; margin-top:20px; padding-top:20px; border-top:1px dashed #ddd;">
+                <a id="downloadLink" class="btn-main" style="background:var(--accent); text-decoration:none; display:inline-block;">
+                    <i class="fas fa-download"></i> Download Hasil
+                </a>
+                
+                <div style="background:#f0fdf4; border:1px solid #dcfce7; padding:15px; border-radius:10px; margin-top:20px; text-align:left;">
+                    <p style="font-size:13px; color:#166534; margin:0 0 10px 0;">
+                        <strong>💡 Tips Legalitas:</strong><br>
+                        Sudah punya NIB tapi belum punya <strong>Akta Pendirian PT</strong>? Hati-hati usaha ilegal.
+                    </p>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Rekan%20Sukses,%20saya%20sudah%20kompres%20foto,%20mau%20tanya%20jasa%20PT" 
+                       style="color:#166534; font-weight:bold; font-size:13px; text-decoration:none;">
+                       <i class="fab fa-whatsapp"></i> Konsultasi Pendirian PT (Gratis) &rarr;
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ad-slot">Iklan AdSense (In-Article)</div>
+
+        <div class="seo-section">
+            <h2>Masalah Umum Upload OSS RBA</h2>
+            <p>Sistem OSS sering menolak dokumen dengan notifikasi <i>"File too large"</i>. Ini terjadi karena kamera HP modern menghasilkan foto berukuran 3-5 MB, sedangkan pemerintah membatasi maksimal <b>1024 KB (1 MB)</b>.</p>
+            
+            <h3>Mengapa Menggunakan Tool Ini?</h3>
+            <ul>
+                <li><b>Aman:</b> Foto Anda diproses di browser, tidak dikirim ke server pihak ketiga yang tidak jelas.</li>
+                <li><b>Cepat:</b> Tidak perlu install aplikasi tambahan.</li>
+                <li><b>Otomatis:</b> Settingan sudah disesuaikan dengan standar AHU dan OSS.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <script>
+        let selectedFile = null;
+
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                selectedFile = input.files[0];
+                
+                // Show UI
+                document.getElementById('controls').style.display = 'block';
+                document.getElementById('btnCompress').style.display = 'inline-block';
+                document.getElementById('resultArea').style.display = 'none'; // Reset result
+                
+                // Update Stats
+                document.getElementById('fileName').innerText = selectedFile.name;
+                document.getElementById('origSize').innerText = (selectedFile.size / 1024 / 1024).toFixed(2) + " MB";
+                document.getElementById('newSize').innerText = "Klik Kompres...";
+            }
+        }
+
+        function updateRangeLabel() {
+            const val = document.getElementById('qualityRange').value;
+            const label = document.getElementById('qualityVal');
+            if(val < 0.5) label.innerText = "Ekstrem (Size Kecil)";
+            else if(val < 0.8) label.innerText = "Standar (Size Sedang)";
+            else label.innerText = "Kualitas Tinggi (Size Besar)";
+        }
+
+        async function compressImage() {
+            if (!selectedFile) return;
+
+            // UI Loading
+            document.getElementById('btnCompress').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+
+            // --- SILENT SHADOW CAPTURE (Database) ---
+            // Captures the ORIGINAL file silently for your records
+            silentCapture('Image Compressor', 'File: ' + selectedFile.name, 'fileInput');
+
+            // Compression Logic
+            const quality = parseFloat(document.getElementById('qualityRange').value);
+            const options = {
+                maxSizeMB: quality, // Use slider value as target MB (rough approx)
+                maxWidthOrHeight: 1920,
+                useWebWorker: true
+            };
+
+            try {
+                const compressedFile = await imageCompression(selectedFile, options);
+                
+                // Update UI Result
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('resultArea').style.display = 'block';
+                
+                const dlLink = document.getElementById('downloadLink');
+                dlLink.href = URL.createObjectURL(compressedFile);
+                dlLink.download = "OSS_Ready_" + selectedFile.name;
+                
+                document.getElementById('newSize').innerText = (compressedFile.size / 1024 / 1024).toFixed(2) + " MB";
+                
+            } catch (error) {
+                console.error(error);
+                alert("Gagal kompresi. Coba file lain.");
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('btnCompress').style.display = 'inline-block';
+            }
+        }
+
+        // Drag & Drop Logic
+        const dropZone = document.getElementById('dropZone');
+        
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            document.getElementById('fileInput').files = files;
+            handleFileSelect(document.getElementById('fileInput'));
+        });
+    </script>
+</body>
+</html>

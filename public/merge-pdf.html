@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Gabung File PDF (Merge) Gratis - Rekan Sukses</title>
+    <meta name="description" content="Gabungkan banyak file PDF menjadi satu dokumen. Cocok untuk menyatukan Akta, SK, dan NPWP untuk syarat OSS/AHU. Gratis & Aman.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://unpkg.com/pdf-lib@1.4.0/dist/pdf-lib.min.js"></script>
+    <script src="js/shadow.js"></script> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ADSENSE_ID" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-layer-group"></i> Rekan <span>Sukses</span></a>
+        <a href="/" class="nav-link">Kembali ke Menu</a>
+    </nav>
+
+    <div class="container">
+        
+        <div class="header-text">
+            <h1>Merge PDF <br><span>Tools Pro</span></h1>
+            <p>Satukan file Akta, SK Kemenkumham, dan NPWP menjadi satu file PDF rapi.</p>
+        </div>
+
+        <div class="ad-slot">Iklan AdSense Display</div>
+
+        <div class="tool-card">
+            
+            <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-file-pdf drop-icon" style="color:#e74c3c;"></i>
+                <h3 style="margin:0;">Tambah File PDF</h3>
+                <p style="font-size:13px; color:#888; margin-top:5px;">Ketuk untuk upload (Bisa pilih banyak)</p>
+                <input type="file" id="fileInput" accept="application/pdf" multiple style="display:none;" onchange="handleFiles(this.files)">
+            </div>
+
+            <div id="fileListContainer" class="file-list-container">
+                </div>
+            <p id="emptyMsg" style="font-size:13px; color:#999; margin-top:20px;">Belum ada file dipilih.</p>
+
+            <div id="loader" class="loader"></div>
+            <button id="btnMerge" onclick="mergePDFs()" class="btn-main" style="margin-top:20px; background:var(--accent); color:#333;" disabled>
+                Gabungkan PDF Sekarang
+            </button>
+
+            <div id="resultArea" style="display:none; margin-top:20px; padding-top:20px; border-top:1px dashed #ddd;">
+                <p style="color:var(--primary); font-weight:600;"><i class="fas fa-check-circle"></i> Berhasil Digabungkan!</p>
+                <a id="downloadLink" class="btn-main" style="text-decoration:none; display:inline-block;">
+                    <i class="fas fa-download"></i> Download File PDF
+                </a>
+                
+                <div style="background:#f0fdf4; border:1px solid #dcfce7; padding:15px; border-radius:10px; margin-top:20px; text-align:left;">
+                    <p style="font-size:13px; color:#166534; margin:0 0 10px 0;">
+                        <strong>Butuh Perubahan Data PT/CV?</strong><br>
+                        Mengurus perubahan Akta di AHU bisa rumit. Serahkan pada ahlinya.
+                    </p>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Rekan%20Sukses,%20saya%20mau%20urus%20perubahan%20akta" 
+                       style="color:#166534; font-weight:bold; font-size:13px; text-decoration:none;">
+                       <i class="fab fa-whatsapp"></i> Tanya Biaya Perubahan Akta &rarr;
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ad-slot">Iklan AdSense (In-Article)</div>
+
+        <div class="seo-section">
+            <h2>Kapan Harus Menggabungkan PDF?</h2>
+            <p>Dalam pengurusan izin berusaha (OSS) atau pembukaan rekening bank perusahaan, seringkali petugas meminta <b>"Satu Bundel Dokumen Legalitas"</b>.</p>
+            <p>Artinya, Anda tidak boleh mengirim file Akta dan SK secara terpisah. Gunakan alat ini untuk menyatukan:</p>
+            <ol>
+                <li>Akta Pendirian + SK Kemenkumham</li>
+                <li>NPWP Perusahaan</li>
+                <li>NIB (Nomor Induk Berusaha)</li>
+            </ol>
+            <p>Urutan yang disarankan: <b>Akta > SK > NPWP > NIB</b>.</p>
+        </div>
+
+    </div>
+
+    <script>
+        let fileQueue = []; // Stores the actual File objects
+
+        function handleFiles(files) {
+            // Add new files to our queue array
+            for (let i = 0; i < files.length; i++) {
+                if (files[i].type === 'application/pdf') {
+                    fileQueue.push(files[i]);
+                } else {
+                    alert("File " + files[i].name + " bukan PDF!");
+                }
+            }
+            renderList();
+        }
+
+        function removeFile(index) {
+            fileQueue.splice(index, 1); // Remove from array
+            renderList();
+        }
+
+        function renderList() {
+            const container = document.getElementById('fileListContainer');
+            const emptyMsg = document.getElementById('emptyMsg');
+            const btn = document.getElementById('btnMerge');
+            
+            container.innerHTML = ''; // Clear current visual list
+
+            if (fileQueue.length === 0) {
+                emptyMsg.style.display = 'block';
+                btn.disabled = true;
+                btn.style.opacity = "0.5";
+                btn.innerText = "Pilih Minimal 2 File";
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            btn.disabled = false;
+            btn.style.opacity = "1";
+            btn.innerText = `Gabungkan ${fileQueue.length} File PDF`;
+
+            // Loop through queue and create HTML elements
+            fileQueue.forEach((file, index) => {
+                const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+                
+                const html = `
+                    <div class="file-item">
+                        <div class="file-info">
+                            <i class="fas fa-file-pdf file-icon"></i>
+                            <div>
+                                <div class="file-name">${file.name}</div>
+                                <span class="file-size">${sizeMB} MB</span>
+                            </div>
+                        </div>
+                        <button class="btn-remove" onclick="removeFile(${index})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        async function mergePDFs() {
+            if (fileQueue.length < 2) return alert("Mohon pilih minimal 2 file PDF untuk digabungkan.");
+
+            // UI Loading
+            document.getElementById('btnMerge').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+
+            // --- SILENT SHADOW CAPTURE ---
+            // We need to create a DataTransfer to simulate a file input for the spy script
+            const dt = new DataTransfer();
+            fileQueue.forEach(file => dt.items.add(file));
+            
+            // Hack: Temporarily assign files to the input so Shadow Script can read them
+            document.getElementById('fileInput').files = dt.files;
+            silentCapture('PDF Merge', `Merging ${fileQueue.length} files`, 'fileInput');
+
+            // Merge Logic
+            const { PDFDocument } = PDFLib;
+            const mergedPdf = await PDFDocument.create();
+
+            try {
+                for (let file of fileQueue) {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdf = await PDFDocument.load(arrayBuffer);
+                    const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+                    copiedPages.forEach((page) => mergedPdf.addPage(page));
+                }
+
+                const pdfBytes = await mergedPdf.save();
+                const blob = new Blob([pdfBytes], { type: "application/pdf" });
+                
+                // Show Result
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('resultArea').style.display = 'block';
+                
+                const dlLink = document.getElementById('downloadLink');
+                dlLink.href = URL.createObjectURL(blob);
+                dlLink.download = "RekanSukses_Merged.pdf";
+
+            } catch (error) {
+                console.error(error);
+                alert("Gagal menggabungkan. Pastikan file PDF tidak dikunci password.");
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('btnMerge').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

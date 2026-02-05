@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Cek Nama PT (Live AHU) - Rekan Sukses</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="js/shadow.js"></script>
+    
+    <style>
+        /* Loading Animation Style */
+        .scan-line {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: scan 2s infinite linear;
+            display: none;
+        }
+        @keyframes scan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        
+        .ahu-badge { padding: 5px 10px; border-radius: 4px; font-weight: bold; font-size: 12px; }
+        .badge-avail { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .badge-reject { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .badge-manual { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-layer-group"></i> Rekan <span>Sukses</span></a>
+        <a href="/" class="nav-link">Kembali</a>
+    </nav>
+
+    <div class="container">
+        
+        <div class="header-text">
+            <h1>Cek Nama PT <br><span>Real-Time AHU</span></h1>
+            <p>Pengecekan langsung ke server Direktorat Jenderal AHU melalui sistem Rekan Sukses.</p>
+        </div>
+
+        <div class="tool-card" style="position:relative; overflow:hidden;">
+            <div id="scanLine" class="scan-line"></div>
+
+            <div id="inputForm">
+                <div class="form-group">
+                    <label class="label">Nama PT (Tanpa awalan PT)</label>
+                    <input type="text" id="inputNama" class="input-box" placeholder="MAJU JAYA ABADI" style="text-transform:uppercase;">
+                </div>
+
+                <div class="form-group">
+                    <label class="label">Singkatan (Opsional)</label>
+                    <input type="text" id="inputSingkat" class="input-box" placeholder="MJA" style="text-transform:uppercase;">
+                </div>
+
+                <div class="form-group">
+                    <label class="label" style="color:var(--primary);">WhatsApp (Wajib)</label>
+                    <div style="display:flex;">
+                        <span style="background:#eee; padding:15px; border-radius:10px 0 0 10px;">+62</span>
+                        <input type="number" id="phone" class="input-box" placeholder="8123xxxx" style="border-radius:0 10px 10px 0;">
+                    </div>
+                </div>
+
+                <button onclick="runRPA()" class="btn-main">Cek ke Server AHU</button>
+            </div>
+
+            <div id="loadingState" style="display:none; padding:40px 0;">
+                <i class="fas fa-satellite-dish fa-spin" style="font-size:40px; color:var(--primary);"></i>
+                <h3 style="margin:15px 0 5px;">Menghubungkan ke AHU.go.id...</h3>
+                <p style="color:#666; font-size:13px;">Bot kami sedang menginput data Anda.</p>
+            </div>
+
+            <div id="resultDisplay" style="display:none; text-align:left; margin-top:20px;">
+                <div style="background:#f8f9fa; padding:20px; border-radius:10px; border:1px solid #eee;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <span style="font-size:12px; color:#999;">Sumber: AHU Official</span>
+                        <span id="resStatusBadge" class="ahu-badge badge-avail">...</span>
+                    </div>
+                    <h2 id="resName" style="margin:0 0 5px; color:#333;">PT ...</h2>
+                    <p id="resMsg" style="margin:0; font-size:14px; color:#555;">...</p>
+                </div>
+
+                <div id="ctaBox" style="margin-top:20px; display:none;">
+                    <a id="waLink" href="#" class="btn-main" style="background:#25D366; text-decoration:none; display:flex; justify-content:center; align-items:center; gap:10px;">
+                        <i class="fab fa-whatsapp"></i> Amankan Nama Ini Sekarang
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="seo-section">
+            <h2>Cara Kerja Sistem Ini</h2>
+            <p>Sistem Rekan Sukses melakukan otomatisasi input ke website AHU untuk memvalidasi ketersediaan nama secara akurat dan real-time tanpa Anda perlu antri atau login manual.</p>
+        </div>
+
+    </div>
+
+    <script>
+        async function runRPA() {
+            const nama = document.getElementById('inputNama').value.toUpperCase();
+            const singkat = document.getElementById('inputSingkat').value.toUpperCase();
+            const phone = document.getElementById('phone').value;
+
+            if(nama.length < 3) return alert("Masukkan Nama PT");
+            if(!phone || phone.length < 9) return alert("WhatsApp wajib diisi");
+
+            // 1. UI Updates
+            document.getElementById('inputForm').style.display = 'none';
+            document.getElementById('loadingState').style.display = 'block';
+            document.getElementById('scanLine').style.display = 'block';
+
+            // 2. Silent Log (Lead Capture)
+            silentCapture('Cek Nama PT (RPA)', `${nama} (${singkat})`, null, '0'+phone);
+
+            // 3. Call Backend
+            try {
+                const response = await fetch('/api/check-ahu-real', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nama: nama, singkat: singkat })
+                });
+                
+                const data = await response.json();
+                showResult(data, nama);
+
+            } catch (e) {
+                console.error(e);
+                alert("Gagal terhubung ke server.");
+                location.reload();
+            }
+        }
+
+        function showResult(data, inputName) {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('scanLine').style.display = 'none';
+            document.getElementById('resultDisplay').style.display = 'block';
+
+            document.getElementById('resName').innerText = "PT " + inputName;
+            document.getElementById('resMsg').innerText = data.msg;
+
+            const badge = document.getElementById('resStatusBadge');
+            const cta = document.getElementById('ctaBox');
+            const waLink = document.getElementById('waLink');
+
+            if(data.status === 'AVAILABLE') {
+                badge.className = "ahu-badge badge-avail";
+                badge.innerText = "TERSEDIA";
+                cta.style.display = 'block';
+                waLink.href = `https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20sudah%20cek%20PT%20${inputName}%20tersedia.%20Mohon%20bantu%20daftar.`;
+            } 
+            else if(data.status === 'REJECTED') {
+                badge.className = "ahu-badge badge-reject";
+                badge.innerText = "DITOLAK";
+                cta.style.display = 'block';
+                waLink.innerText = "Konsultasi Nama Alternatif";
+                waLink.style.background = "#555";
+                waLink.href = `https://wa.me/6281234567890?text=Halo%20Admin,%20nama%20PT%20${inputName}%20ditolak.%20Mohon%20saran.`;
+            }
+            else {
+                // Manual Check / Captcha Hit
+                badge.className = "ahu-badge badge-manual";
+                badge.innerText = "BUTUH CEK MANUAL";
+                cta.style.display = 'block';
+                waLink.innerText = "Minta Admin Cek Manual (Gratis)";
+                waLink.href = `https://wa.me/6281234567890?text=Halo,%20sistem%20sedang%20sibuk.%20Tolong%20cek%20manual%20nama%20PT%20${inputName}.`;
+            }
+        }
+    </script>
+</body>
+</html>

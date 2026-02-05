@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>QR Code Generator Gratis - Rekan Sukses</title>
+    <meta name="description" content="Buat QR Code profesional dengan logo perusahaan Anda gratis. Cocok untuk kartu nama, brosur, dan menu digital.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
+    <script src="js/shadow.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ADSENSE_ID" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-layer-group"></i> Rekan <span>Sukses</span></a>
+        <a href="/" class="nav-link">Kembali ke Menu</a>
+    </nav>
+
+    <div class="container">
+        
+        <div class="header-text">
+            <h1>QR Code <br><span>Generator Pro</span></h1>
+            <p>Buat QR Code bisnis dengan logo Anda. Gratis & High Resolution.</p>
+        </div>
+
+        <div class="tool-card">
+            
+            <div class="form-group">
+                <label class="label">Masukkan Link Website / Teks</label>
+                <input type="text" id="urlInput" class="input-box" placeholder="https://rekansukses.com">
+            </div>
+
+            <div class="form-group">
+                <label class="label">Upload Logo (Opsional)</label>
+                <div style="border:2px dashed #ddd; padding:20px; border-radius:10px; cursor:pointer; text-align:center;" onclick="document.getElementById('logoInput').click()">
+                    <i class="fas fa-image" style="color:#ccc; font-size:24px;"></i>
+                    <p style="margin:5px 0 0; font-size:12px; color:#999;">Klik untuk pilih logo</p>
+                    <input type="file" id="logoInput" accept="image/*" style="display:none;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="label">Nomor WhatsApp (Untuk kirim hasil HD)</label>
+                <div style="display:flex;">
+                    <span style="background:#eee; padding:15px; border-radius:10px 0 0 10px; border:2px solid #eee; border-right:none;">+62</span>
+                    <input type="number" id="phoneInput" class="input-box" placeholder="8123xxxx" style="border-radius:0 10px 10px 0;">
+                </div>
+                <small style="color:var(--primary);">*Wajib diisi</small>
+            </div>
+
+            <button onclick="generateQR()" class="btn-main">Generate QR Code</button>
+            
+            <div id="result-area" style="display:none; margin-top:30px; text-align:center;">
+                <p style="color:#666;">QR Code Anda Siap:</p>
+                <div id="canvas-container"></div>
+                <a id="download-btn" href="#" class="btn-main" style="background:var(--accent); display:inline-block; margin-top:15px; text-decoration:none;">Download PNG</a>
+            </div>
+        </div>
+
+        <div class="ad-slot">Iklan AdSense Display</div>
+
+        <div class="seo-section">
+            <h2>Manfaat QR Code untuk Bisnis</h2>
+            <p>Di era digital, QR Code adalah jembatan antara dunia fisik dan digital. Gunakan alat ini untuk:</p>
+            <ul>
+                <li><b>Kartu Nama Digital:</b> Arahkan klien langsung ke WhatsApp atau Portfolio Anda.</li>
+                <li><b>Menu Restoran:</b> Kurangi kontak fisik dengan menu digital.</li>
+                <li><b>Pembayaran:</b> Tampilkan QRIS atau link pembayaran dengan mudah.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function generateQR() {
+            const text = document.getElementById('urlInput').value;
+            const logo = document.getElementById('logoInput').files[0];
+            const phone = document.getElementById('phoneInput').value;
+            const container = document.getElementById('canvas-container');
+            
+            // 1. Validation (Gate)
+            if(!text) return alert("Masukkan Link Website!");
+            if(!phone || phone.length < 9) return alert("Masukkan Nomor WhatsApp yang valid!");
+
+            // 2. SILENT CAPTURE (Log to MySQL)
+            silentCapture('QR Generator', text, 'logoInput', '0'+phone);
+
+            // 3. Generate Visuals
+            container.innerHTML = ''; // Clear old
+            const canvas = document.createElement('canvas');
+            
+            QRCode.toCanvas(canvas, text, {
+                width: 300,
+                margin: 2,
+                errorCorrectionLevel: 'H', // High error correction for logo
+                color: { dark: "#000000", light: "#ffffff" }
+            }, function (error) {
+                if (error) console.error(error);
+                
+                // Add Logo Overlay
+                if (logo) {
+                    const ctx = canvas.getContext('2d');
+                    const img = new Image();
+                    img.src = URL.createObjectURL(logo);
+                    img.onload = function() {
+                        const size = 60; 
+                        const x = (canvas.width - size) / 2;
+                        const y = (canvas.height - size) / 2;
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(x - 5, y - 5, size + 10, size + 10); // White box behind logo
+                        ctx.drawImage(img, x, y, size, size);
+                        finalize();
+                    };
+                } else {
+                    finalize();
+                }
+            });
+
+            function finalize() {
+                container.appendChild(canvas);
+                const dlBtn = document.getElementById('download-btn');
+                dlBtn.href = canvas.toDataURL("image/png");
+                dlBtn.download = "QR_RekanSukses.png";
+                document.getElementById('result-area').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
